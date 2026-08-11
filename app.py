@@ -6,6 +6,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
+from pandas.api.types import is_numeric_dtype
 
 
 DATA_PATH = Path(__file__).with_name("WA_Fn-UseC_-HR-Employee-Attrition.csv")
@@ -45,7 +46,7 @@ def build_model(data: pd.DataFrame) -> Pipeline:
 
 def input_value(data: pd.DataFrame, column: str):
 	series = data[column]
-	if series.dtype == "object":
+	if not is_numeric_dtype(series):
 		options = sorted(series.dropna().unique().tolist())
 		return st.selectbox(column, options, key=f"input_{column}")
 
